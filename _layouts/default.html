@@ -33,12 +33,12 @@ body {
   -webkit-font-smoothing: none;
 }
 main { padding: 48px 16px; text-align: left; }
-h1 { display: inline-block; margin: 0 0 24px -6px; padding: 0 3px 3px 6px; font-size: 36px; font-weight: normal; line-height: 1.2; background: var(--ink); color: var(--bg); }
+h1 { display: inline-block; margin: 0 0 24px -8px; padding: 0 3px 3px 8px; font-size: 36px; font-weight: normal; line-height: 1.2; background: var(--ink); color: var(--bg); }
 ul { margin: 0 0 24px; padding: 0; list-style: none; }
 ul ul { margin: 0; padding-left: 3ch; }
 li { margin: 0 0 6px; }
 li::before { content: "*"; display: inline-block; width: 16px; margin-right: 16px; text-align: center; }
-li > a { padding: 0 3px 3px 6px; margin-left: -6px; }
+li > a { padding: 0 4px 3px 6px; margin-left: -6px; }
 a { color: inherit; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
 a:hover, a:focus-visible { background: var(--ink); color: var(--bg); text-decoration: none; outline: none; }
 li.has-fav::before { content: none; }
@@ -67,6 +67,7 @@ footer { font-size: 12px; color: var(--sub); }
 <footer>font: x8y12pxDenkiChip (<a href="{{ '/fonts/OFL.txt' | relative_url }}">OFL</a>) / icon: pixelarticons (<a href="{{ '/icons/LICENSE-pixelarticons.txt' | relative_url }}">MIT</a>)</footer>
 </main>
 <script>
+document.querySelectorAll('main a[href^="http"]').forEach(function (a) { a.target = '_blank'; a.rel = 'noopener'; });
 (function () {
   var root = document.documentElement, btns = document.querySelectorAll('.skin button');
   function set(k) {
