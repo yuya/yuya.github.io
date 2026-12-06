@@ -12,4 +12,4 @@ title: yuya hashimoto
   * [@yuya](https://x.com/yuya)
   * [github](https://github.com/yuya)
   * [filmarks](https://filmarks.com/users/yhashimoto)
-  * [mail@yuya.im](mailto:mail@yuya.im)
+  * mail@yuya.im
