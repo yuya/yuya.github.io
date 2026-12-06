@@ -33,12 +33,12 @@ body {
   -webkit-font-smoothing: none;
 }
 main { padding: 48px 16px; text-align: left; }
-h1 { display: inline-block; margin: 0 0 24px -8px; padding: 0 3px 3px 8px; font-size: 36px; font-weight: normal; line-height: 1.2; background: var(--ink); color: var(--bg); }
+h1 { display: inline-block; margin: 0 0 24px -7px; padding: 0 3px 3px 7px; font-size: 36px; font-weight: normal; line-height: 1.2; background: var(--ink); color: var(--bg); }
 ul { margin: 0 0 24px; padding: 0; list-style: none; }
 ul ul { margin: 0; padding-left: 3ch; }
 li { margin: 0 0 6px; }
 li::before { content: "*"; display: inline-block; width: 16px; margin-right: 16px; text-align: center; }
-li > a { padding: 0 4px 3px 6px; margin-left: -6px; }
+li > a { padding: 0 4px 3px 5px; margin-left: -5px; }
 a { color: inherit; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
 a:hover, a:focus-visible { background: var(--ink); color: var(--bg); text-decoration: none; outline: none; }
 li.has-fav::before { content: none; }
@@ -54,7 +54,7 @@ html::after { background: radial-gradient(ellipse at center, transparent 55%, rg
 ::selection { background: var(--ink); color: var(--bg); }
 footer { font-size: 12px; color: var(--sub); }
 .skin { margin: 0 0 12px; font-size: 12px; line-height: 24px; color: var(--ink); }
-.skin button { font: inherit; color: inherit; background: none; border: 0; padding: 0 3px 3px 6px; margin: 0 0 0 6px; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; text-shadow: inherit; cursor: pointer; }
+.skin button { font: inherit; color: inherit; background: none; border: 0; padding: 0 4px 3px 5px; margin: 0 0 0 6px; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; text-shadow: inherit; cursor: pointer; }
 .skin button[aria-pressed=true], .skin button:hover, .skin button:focus-visible { background: var(--ink); color: var(--bg); text-decoration: none; outline: none; }
 </style>
 <script>try { var k = localStorage.getItem('skin'); if (k) document.documentElement.dataset.skin = k; } catch (e) {}</script>
@@ -63,7 +63,7 @@ footer { font-size: 12px; color: var(--sub); }
 <main>
 <h1>{{ page.title }}</h1>
 {{ content }}
-<div class="skin" role="group" aria-label="theme">theme:<button type="button" data-skin="mono">mono</button><button type="button" data-skin="gb">gameboy</button></div>
+<div class="skin" role="group" aria-label="theme">theme:<button type="button" data-skin="mono">mono</button><button type="button" data-skin="gb">boy</button></div>
 <footer>font: x8y12pxDenkiChip (<a href="{{ '/fonts/OFL.txt' | relative_url }}">OFL</a>) / icon: pixelarticons (<a href="{{ '/icons/LICENSE-pixelarticons.txt' | relative_url }}">MIT</a>)</footer>
 </main>
 <script>
