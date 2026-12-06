@@ -30,13 +30,13 @@ h1 { display: inline-block; margin: 0 0 24px -6px; padding: 0 3px 3px 6px; font-
 ul { margin: 0 0 24px; padding: 0; list-style: none; }
 ul ul { margin: 0; padding-left: 3ch; }
 li { margin: 0 0 6px; }
-li::before { content: "* "; }
+li::before { content: "*"; display: inline-block; width: 16px; margin-right: 16px; text-align: center; }
 li > a { padding: 0 3px 3px 6px; margin-left: -6px; }
 a { color: inherit; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
-a:hover, a:focus-visible { background: var(--ink); color: var(--bg); outline: none; }
+a:hover, a:focus-visible { background: var(--ink); color: var(--bg); text-decoration: none; outline: none; }
 li.has-fav::before { content: none; }
 .fav { display: inline-block; width: 16px; height: 16px; margin-right: 16px; vertical-align: -1px; image-rendering: pixelated; }
-.fav-mail { background: currentColor; -webkit-mask: url("{{ '/icons/mail.svg' | relative_url }}") center / 12px 12px no-repeat; mask: url("{{ '/icons/mail.svg' | relative_url }}") center / 12px 12px no-repeat; }
+.fav-mail { background: currentColor; -webkit-mask: url("{{ '/icons/mail.svg' | relative_url }}") center / 16px 16px no-repeat; mask: url("{{ '/icons/mail.svg' | relative_url }}") center / 16px 16px no-repeat; }
 /* CRT: 見た目だけの重ね。クリックや選択は素通りする */
 body { text-shadow: 0 0 3px color-mix(in srgb, var(--ink) 45%, transparent); }
 html::before, html::after { content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 9999; }
