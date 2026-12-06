@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{{ page.title }}</title>
+<link rel="preload" href="{{ '/fonts/x8y12pxDenkiChip.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face {
   font-family: "DenkiChip";
@@ -53,11 +54,20 @@ html::after { background: radial-gradient(ellipse at center, transparent 55%, rg
 @media (prefers-reduced-motion: reduce) { html::after { animation: none; } }
 ::selection { background: var(--ink); color: var(--bg); }
 footer { font-size: 12px; color: var(--sub); }
+/* フォント読み込み中のスケルトン：文字は透明にして、同じ場所に灰色の帯を出す */
+.fl main :is(h1, li > a, .t, .skin, .skin button, footer, footer a) { color: transparent !important; text-shadow: none !important; text-decoration: none !important; background: color-mix(in srgb, var(--ink) 16%, transparent) !important; animation: skel 1s ease-in-out infinite alternate; }
+.fl main li::before { color: transparent; }
+.fl main .fav { visibility: hidden; }
+@keyframes skel { from { opacity: .55; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .fl main * { animation: none !important; } }
 .skin { margin: 0 0 12px; font-size: 12px; line-height: 24px; color: var(--ink); }
 .skin button { font: inherit; color: inherit; background: none; border: 0; padding: 0 4px 3px 5px; margin: 0 0 0 6px; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; text-shadow: inherit; cursor: pointer; }
 .skin button[aria-pressed=true], .skin button:hover, .skin button:focus-visible { background: var(--ink); color: var(--bg); text-decoration: none; outline: none; }
 </style>
-<script>try { var k = localStorage.getItem('skin'); if (k) document.documentElement.dataset.skin = k; } catch (e) {}</script>
+<script>
+try { var k = localStorage.getItem('skin'); if (k) document.documentElement.dataset.skin = k; } catch (e) {}
+if (document.fonts && !document.fonts.check('24px DenkiChip')) document.documentElement.classList.add('fl');
+</script>
 </head>
 <body>
 <main>
@@ -67,6 +77,18 @@ footer { font-size: 12px; color: var(--sub); }
 <footer>font: x8y12pxDenkiChip (<a href="{{ '/fonts/OFL.txt' | relative_url }}">OFL</a>) / icon: pixelarticons (<a href="{{ '/icons/LICENSE-pixelarticons.txt' | relative_url }}">MIT</a>)</footer>
 </main>
 <script>
+(function () {
+  var root = document.documentElement;
+  document.querySelectorAll('main li').forEach(function (li) {
+    li.childNodes.forEach(function (n) {
+      if (n.nodeType === 3 && n.textContent.trim()) { var t = document.createElement('span'); t.className = 't'; n.replaceWith(t); t.appendChild(n); }
+    });
+  });
+  if (!root.classList.contains('fl')) return;
+  var done = function () { root.classList.remove('fl'); };
+  document.fonts.load('24px DenkiChip').then(done, done);
+  setTimeout(done, 3000);
+})();
 document.querySelectorAll('main a[href^="http"]').forEach(function (a) { a.target = '_blank'; a.rel = 'noopener'; });
 (function () {
   var root = document.documentElement, btns = document.querySelectorAll('.skin button');
