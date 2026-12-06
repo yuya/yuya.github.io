@@ -26,13 +26,14 @@ body {
   -webkit-font-smoothing: none;
 }
 main { padding: 48px 16px; text-align: left; }
-h1 { margin: 0 0 24px; font-size: 24px; font-weight: normal; }
+h1 { display: inline-block; margin: 0 0 24px; padding: 2px 3px; font-size: 24px; font-weight: normal; line-height: 1.2; background: var(--ink); color: var(--bg); }
 ul { margin: 0 0 24px; padding: 0; list-style: none; }
 ul ul { margin: 0; padding-left: 3ch; }
 li::before { content: "* "; }
 a { color: inherit; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
 a:hover, a:focus-visible { background: var(--ink); color: var(--bg); outline: none; }
-.fav { width: 16px; height: 16px; margin-right: 8px; vertical-align: -1px; image-rendering: pixelated; }
+li.has-fav::before { content: none; }
+.fav { width: 16px; height: 16px; margin-right: 16px; vertical-align: -1px; image-rendering: pixelated; }
 /* CRT: 見た目だけの重ね。クリックや選択は素通りする */
 body { text-shadow: 0 0 3px color-mix(in srgb, var(--ink) 45%, transparent); }
 html::before, html::after { content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 9999; }
@@ -51,12 +52,13 @@ footer { font-size: 12px; color: var(--sub); }
 <footer>font: x8y12pxDenkiChip (<a href="{{ '/fonts/OFL.txt' | relative_url }}">OFL</a>)</footer>
 </main>
 <script>
-document.querySelectorAll('main a[href^="http"]').forEach(function (a) {
-  var i = new Image(16, 16);
+document.querySelectorAll('main li > a[href^="http"]:first-child').forEach(function (a) {
+  var li = a.parentElement, i = new Image(16, 16);
   i.src = 'https://www.google.com/s2/favicons?sz=16&domain=' + new URL(a.href).hostname;
-  i.alt = ''; i.className = 'fav'; i.loading = 'lazy';
-  i.onerror = function () { i.remove(); };
-  a.prepend(i);
+  i.alt = ''; i.className = 'fav';
+  i.onerror = function () { i.remove(); li.classList.remove('has-fav'); };
+  li.classList.add('has-fav');
+  li.insertBefore(i, a);
 });
 </script>
 </body>
