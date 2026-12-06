@@ -9,7 +9,7 @@ title: yuya hashimoto
   * [ar-clock [web]](https://ar-clock.com)
   * life-slice-mirror (comming soon)
 * links
-  * [x](https://x.com/yuya)
+  * [@yuya](https://x.com/yuya)
   * [github](https://github.com/yuya)
   * [filmarks](https://filmarks.com/users/yhashimoto)
-  * [mail](mailto:mail@yuya.im)
+  * [mail@yuya.im](mailto:mail@yuya.im)
