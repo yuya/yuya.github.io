@@ -22,18 +22,21 @@ body {
   justify-content: center;
   background: var(--bg);
   color: var(--ink);
-  font: 24px/2 "DenkiChip", monospace;
+  font: 24px/36px "DenkiChip", monospace;
   -webkit-font-smoothing: none;
 }
 main { padding: 48px 16px; text-align: left; }
-h1 { display: inline-block; margin: 0 0 24px; padding: 2px 3px; font-size: 24px; font-weight: normal; line-height: 1.2; background: var(--ink); color: var(--bg); }
+h1 { display: inline-block; margin: 0 0 24px -6px; padding: 0 3px 3px 6px; font-size: 24px; font-weight: normal; line-height: 1.2; background: var(--ink); color: var(--bg); }
 ul { margin: 0 0 24px; padding: 0; list-style: none; }
 ul ul { margin: 0; padding-left: 3ch; }
+li { margin: 0 0 6px; }
 li::before { content: "* "; }
+li > a { padding: 0 3px 3px 6px; margin-left: -6px; }
 a { color: inherit; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
 a:hover, a:focus-visible { background: var(--ink); color: var(--bg); outline: none; }
 li.has-fav::before { content: none; }
-.fav { width: 16px; height: 16px; margin-right: 16px; vertical-align: -1px; image-rendering: pixelated; }
+.fav { display: inline-block; width: 16px; height: 16px; margin-right: 16px; vertical-align: -1px; image-rendering: pixelated; }
+.fav-mail { background: currentColor; -webkit-mask: url("{{ '/icons/mail.svg' | relative_url }}") center / 12px 12px no-repeat; mask: url("{{ '/icons/mail.svg' | relative_url }}") center / 12px 12px no-repeat; }
 /* CRT: 見た目だけの重ね。クリックや選択は素通りする */
 body { text-shadow: 0 0 3px color-mix(in srgb, var(--ink) 45%, transparent); }
 html::before, html::after { content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 9999; }
@@ -49,7 +52,7 @@ footer { font-size: 12px; color: var(--sub); }
 <main>
 <h1>{{ page.title }}</h1>
 {{ content }}
-<footer>font: x8y12pxDenkiChip (<a href="{{ '/fonts/OFL.txt' | relative_url }}">OFL</a>)</footer>
+<footer>font: x8y12pxDenkiChip (<a href="{{ '/fonts/OFL.txt' | relative_url }}">OFL</a>) / icon: pixelarticons (<a href="{{ '/icons/LICENSE-pixelarticons.txt' | relative_url }}">MIT</a>)</footer>
 </main>
 <script>
 document.querySelectorAll('main li > a[href^="http"]:first-child').forEach(function (a) {
@@ -59,6 +62,12 @@ document.querySelectorAll('main li > a[href^="http"]:first-child').forEach(funct
   i.onerror = function () { i.remove(); li.classList.remove('has-fav'); };
   li.classList.add('has-fav');
   li.insertBefore(i, a);
+});
+document.querySelectorAll('main li > a[href^="mailto:"]:first-child').forEach(function (a) {
+  var li = a.parentElement, m = document.createElement('span');
+  m.className = 'fav fav-mail'; m.setAttribute('aria-hidden', 'true');
+  li.classList.add('has-fav');
+  li.insertBefore(m, a);
 });
 </script>
 </body>
