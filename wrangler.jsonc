@@ -1,5 +1,5 @@
 {
-  "name": "yuya-im",
+  "name": "yuya-github-io",
   "compatibility_date": "2026-12-01",
   // Jekyll が _site に書き出した HTML を配信する（ビルドコマンド: bundle exec jekyll build）
   "assets": { "directory": "./_site" }
