@@ -1,6 +1,6 @@
 title: yuya hashimoto
 description: yuya hashimoto のサイト。cinemaladder、trailadder、ar-clock などのサイト・アプリと、各種リンク。
-url: https://yuya.github.io
+url: https://yuya.im
 lang: ja
 markdown: kramdown
 plugins:
@@ -8,3 +8,7 @@ plugins:
   - jekyll-sitemap
 exclude:
   - README.md
+  - Gemfile
+  - Gemfile.lock
+  - wrangler.jsonc
+  - vendor
