@@ -51,6 +51,7 @@ a { color: inherit; text-decoration: underline; text-decoration-thickness: 2px; 
 a:hover, a:focus-visible { background: var(--ink); color: var(--bg); text-decoration: none; outline: none; }
 li.has-fav::before { content: none; }
 .fav { display: inline-block; width: 16px; height: 16px; margin-right: 16px; vertical-align: -1px; image-rendering: pixelated; }
+.fav-own { background: currentColor; }
 .fav-mail { background: currentColor; -webkit-mask: url("{{ '/icons/mail.svg' | relative_url }}") center / 16px 16px no-repeat; mask: url("{{ '/icons/mail.svg' | relative_url }}") center / 16px 16px no-repeat; }
 /* CRT: 見た目だけの重ね。クリックや選択は素通りする */
 body { text-shadow: 0 0 3px color-mix(in srgb, var(--ink) 45%, transparent); }
@@ -108,7 +109,16 @@ document.querySelectorAll('main a[href^="http"]').forEach(function (a) { a.targe
   set(root.dataset.skin || 'mono');
 })();
 document.querySelectorAll('main li > a[href^="http"]:first-child').forEach(function (a) {
-  var li = a.parentElement, i = new Image(16, 16);
+  var li = a.parentElement;
+  if (a.dataset.icon) {
+    var m = document.createElement('span'), u = 'url("' + a.dataset.icon + '") center / 16px 16px no-repeat';
+    m.className = 'fav fav-own'; m.setAttribute('aria-hidden', 'true');
+    m.style.webkitMask = u; m.style.mask = u;
+    li.classList.add('has-fav');
+    li.insertBefore(m, a);
+    return;
+  }
+  var i = new Image(16, 16);
   i.src = 'https://www.google.com/s2/favicons?sz=16&domain=' + new URL(a.href).hostname;
   i.alt = ''; i.className = 'fav';
   i.onerror = function () { i.remove(); li.classList.remove('has-fav'); };

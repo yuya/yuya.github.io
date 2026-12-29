@@ -7,7 +7,7 @@ title: yuya hashimoto
   * [cinemaladder](https://cinemaladder.com)
   * [trailadder](https://trailadder.com)
   * [ar-clock [web]](https://ar-clock.com)
-  * [lifeslice-mirror](https://apps.apple.com/jp/app/lifeslice-mirror/id6852732013)
+  * [lifeslice-mirror](https://apps.apple.com/jp/app/lifeslice-mirror/id6852732013){: data-icon="/icons/lifeslice-mirror.svg"}
 * links
   * [@yuya](https://x.com/yuya)
   * [github](https://github.com/yuya)
