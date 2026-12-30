@@ -59,7 +59,14 @@ html::before, html::after { content: ""; position: fixed; inset: 0; pointer-even
 html::before { background: repeating-linear-gradient(to bottom, rgba(0,0,0,.16) 0 1px, transparent 1px 3px); }
 html::after { background: radial-gradient(ellipse at center, transparent 55%, rgba(0,0,0,.35) 100%); animation: flicker 6s steps(1) infinite; }
 @keyframes flicker { 0%, 96%, 100% { opacity: 1; } 97% { opacity: .82; } 98% { opacity: .95; } }
-@media (prefers-reduced-motion: reduce) { html::after { animation: none; } }
+/* たまに上から下へ流れる帯（ブラウン管の画面の書き換えが見えてしまう、あの感じ）。10秒に1回 */
+body::before { content: ""; position: fixed; left: 0; right: 0; top: 0; height: 28vh; pointer-events: none; z-index: 9998; background: linear-gradient(to bottom, transparent, color-mix(in srgb, var(--ink) 13%, transparent) 92%, color-mix(in srgb, var(--ink) 30%, transparent) 99%, transparent); transform: translateY(-100%); animation: refresh 10s linear infinite; }
+@keyframes refresh { 0%, 80% { transform: translateY(-100%); } 100% { transform: translateY(100vh); } }
+/* ゲームボーイにはこの帯はない。代わりに、電源を切った瞬間（boy → mono）だけ真ん中に黒い横線が残る */
+:root[data-skin=gb] body::before { animation: none; background: none; }
+:root[data-skin=gb].gboff body::before { top: 50%; height: 4px; transform: none; background: var(--ink); }
+:root[data-skin=gb].gboff main { opacity: 0; transition: opacity .12s; }
+@media (prefers-reduced-motion: reduce) { html::after, body::before { animation: none; } }
 ::selection { background: var(--ink); color: var(--bg); }
 footer { font-size: 12px; color: var(--sub); }
 /* フォント読み込み中のスケルトン：文字は透明にして、同じ場所に灰色の帯を出す */
@@ -105,7 +112,15 @@ document.querySelectorAll('main a[href^="http"]').forEach(function (a) { a.targe
     btns.forEach(function (b) { b.setAttribute('aria-pressed', String((root.dataset.skin || 'mono') === b.dataset.skin)); });
     try { localStorage.setItem('skin', root.dataset.skin || 'mono'); } catch (e) {}
   }
-  btns.forEach(function (b) { b.addEventListener('click', function () { set(b.dataset.skin); }); });
+  var off;
+  btns.forEach(function (b) { b.addEventListener('click', function () {
+    var k = b.dataset.skin;
+    clearTimeout(off); root.classList.remove('gboff');
+    if (k === 'mono' && root.dataset.skin === 'gb' && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      root.classList.add('gboff');
+      off = setTimeout(function () { root.classList.remove('gboff'); set('mono'); }, 450);
+    } else set(k);
+  }); });
   set(root.dataset.skin || 'mono');
 })();
 document.querySelectorAll('main li > a[href^="http"]:first-child').forEach(function (a) {
