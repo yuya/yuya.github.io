@@ -61,11 +61,14 @@ html::after { background: radial-gradient(ellipse at center, transparent 55%, rg
 @keyframes flicker { 0%, 96%, 100% { opacity: 1; } 97% { opacity: .82; } 98% { opacity: .95; } }
 /* たまに上から下へ流れる帯（ブラウン管の画面の書き換えが見えてしまう、あの感じ）。10秒に1回 */
 body::before { content: ""; position: fixed; left: 0; right: 0; top: 0; height: 28vh; pointer-events: none; z-index: 9998; background: linear-gradient(to bottom, transparent, color-mix(in srgb, var(--ink) 13%, transparent) 92%, color-mix(in srgb, var(--ink) 30%, transparent) 99%, transparent); transform: translateY(-100%); animation: refresh 10s linear infinite; }
-@keyframes refresh { 0%, 80% { transform: translateY(-100%); } 100% { transform: translateY(100vh); } }
-/* ゲームボーイにはこの帯はない。代わりに、電源を切った瞬間（boy → mono）だけ真ん中に黒い横線が残る */
+@keyframes refresh { 0%, 90% { transform: translateY(-100%); } 100% { transform: translateY(100vh); } }
+/* ゲームボーイにはこの帯はない。代わりに、電源を切った瞬間（boy → mono）に横線が出る。
+   実機の動画に合わせて、0.65秒出る → 0.3秒消える → 0.1秒だけもう一度出る → 消える（全体1.3秒） */
 :root[data-skin=gb] body::before { animation: none; background: none; }
-:root[data-skin=gb].gboff body::before { top: 50%; height: 4px; transform: none; background: var(--ink); }
-:root[data-skin=gb].gboff main { opacity: 0; transition: opacity .12s; }
+:root[data-skin=gb].gboff { --bg: #b3cb1c; }
+:root[data-skin=gb].gboff body::before { top: 41%; height: 4px; transform: none; background: var(--ink); animation: gbline 1.3s linear both; }
+@keyframes gbline { 0%, 50% { opacity: 1; } 54%, 78% { opacity: 0; } 78.5%, 85% { opacity: .85; } 91%, 100% { opacity: 0; } }
+:root[data-skin=gb].gboff main { opacity: 0; transition: opacity .06s; }
 @media (prefers-reduced-motion: reduce) { html::after, body::before { animation: none; } }
 ::selection { background: var(--ink); color: var(--bg); }
 footer { font-size: 12px; color: var(--sub); }
@@ -118,7 +121,7 @@ document.querySelectorAll('main a[href^="http"]').forEach(function (a) { a.targe
     clearTimeout(off); root.classList.remove('gboff');
     if (k === 'mono' && root.dataset.skin === 'gb' && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
       root.classList.add('gboff');
-      off = setTimeout(function () { root.classList.remove('gboff'); set('mono'); }, 450);
+      off = setTimeout(function () { root.classList.remove('gboff'); set('mono'); }, 1300);
     } else set(k);
   }); });
   set(root.dataset.skin || 'mono');
