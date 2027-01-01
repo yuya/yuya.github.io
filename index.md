@@ -8,6 +8,7 @@ title: yuya hashimoto
   * [trailadder](https://trailadder.com)
   * [ar-clock [web]](https://ar-clock.com)
   * [lifeslice-mirror](https://apps.apple.com/jp/app/lifeslice-mirror/id6852732013){: data-icon="/icons/lifeslice-mirror.svg"}
+  * [web-shodo](https://web-shodo.yuya.im)
 * links
   * [@yuya](https://x.com/yuya)
   * [github](https://github.com/yuya)
