@@ -149,7 +149,7 @@ document.querySelectorAll('main li > a[href^="http"]:first-child').forEach(funct
     return;
   }
   var i = new Image(16, 16);
-  i.src = 'https://www.google.com/s2/favicons?sz=16&domain=' + new URL(a.href).hostname;
+  i.src = a.dataset.favicon || 'https://www.google.com/s2/favicons?sz=16&domain=' + new URL(a.href).hostname;
   i.alt = ''; i.className = 'fav';
   i.onerror = function () { i.remove(); li.classList.remove('has-fav'); };
   li.classList.add('has-fav');

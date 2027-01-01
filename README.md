@@ -25,3 +25,9 @@
 ```markdown
   * [lifeslice-mirror](https://…){: data-icon="/icons/lifeslice-mirror.svg"}
 ```
+
+色つきの画像をそのまま出したいとき（favicon が自動で取れない新しいサイトなど）は `data-favicon` を使います。
+
+```markdown
+  * [web-shodo](https://…){: data-favicon="/icons/web-shodo.svg"}
+```
