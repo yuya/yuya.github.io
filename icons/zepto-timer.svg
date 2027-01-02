@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="none" stroke-width="4">
+  <!-- Zepto Timer: the ring face, 25 minutes left -->
+  <circle cx="8" cy="8" r="6" stroke="#a9c6e6"/>
+  <path d="M8 2A6 6 0 0 1 11 13.2" stroke="#0a55f5"/>
+</svg>

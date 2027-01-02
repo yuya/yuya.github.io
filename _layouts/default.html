@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-{% seo %}
+<title>{{ page.title | default: site.title }}</title>
+{% seo title=false %}
 <style>
 /* 英数字だけ（約5KB）はページに埋め込み、通信なしで即表示。日本語など他の文字が出たときだけ完全版を読み込む */
 @font-face {
