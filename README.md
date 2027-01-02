@@ -20,7 +20,7 @@
 ## アイコン
 
 リンク先のドメインの favicon が自動で付きます。行ごとに決まるので、並べ替えても大丈夫です。
-自前のアイコンを使う行だけ、リンクの直後に指定を足します（16×16 の単色 SVG を `icons/` に置く）。
+自前のアイコンを使う行だけ、リンクの直後に指定を足します（24×24 の単色 SVG を `icons/` に置く）。
 
 ```markdown
   * [lifeslice-mirror](https://…){: data-icon="/icons/lifeslice-mirror.svg"}

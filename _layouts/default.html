@@ -46,14 +46,14 @@ h1 { display: inline-block; margin: 0 0 24px -7px; padding: 0 3px 3px 7px; font-
 ul { margin: 0 0 24px; padding: 0; list-style: none; }
 ul ul { margin: 0; padding-left: 3ch; }
 li { margin: 0 0 6px; }
-li::before { content: "*"; display: inline-block; width: 16px; margin-right: 16px; text-align: center; }
+li::before { content: "*"; display: inline-block; width: 24px; margin-right: 12px; text-align: center; }
 li > a { padding: 0 4px 3px 5px; margin-left: -5px; }
 a { color: inherit; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
 a:hover, a:focus-visible { background: var(--ink); color: var(--bg); text-decoration: none; outline: none; }
 li.has-fav::before { content: none; }
-.fav { display: inline-block; width: 16px; height: 16px; margin-right: 16px; vertical-align: -1px; image-rendering: pixelated; }
+.fav { display: inline-block; width: 24px; height: 24px; margin-right: 12px; vertical-align: -5px; }
 .fav-own { background: currentColor; }
-.fav-mail { background: currentColor; -webkit-mask: url("{{ '/icons/mail.svg' | relative_url }}") center / 16px 16px no-repeat; mask: url("{{ '/icons/mail.svg' | relative_url }}") center / 16px 16px no-repeat; }
+.fav-mail { background: currentColor; -webkit-mask: url("{{ '/icons/mail.svg' | relative_url }}") center / 24px 24px no-repeat; mask: url("{{ '/icons/mail.svg' | relative_url }}") center / 24px 24px no-repeat; }
 /* CRT: 見た目だけの重ね。クリックや選択は素通りする */
 body { text-shadow: 0 0 3px color-mix(in srgb, var(--ink) 45%, transparent); }
 html::before, html::after { content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 9999; }
@@ -142,15 +142,15 @@ document.querySelectorAll('main a[href^="http"]').forEach(function (a) { a.targe
 document.querySelectorAll('main li > a[href^="http"]:first-child').forEach(function (a) {
   var li = a.parentElement;
   if (a.dataset.icon) {
-    var m = document.createElement('span'), u = 'url("' + a.dataset.icon + '") center / 16px 16px no-repeat';
+    var m = document.createElement('span'), u = 'url("' + a.dataset.icon + '") center / 24px 24px no-repeat';
     m.className = 'fav fav-own'; m.setAttribute('aria-hidden', 'true');
     m.style.webkitMask = u; m.style.mask = u;
     li.classList.add('has-fav');
     li.insertBefore(m, a);
     return;
   }
-  var i = new Image(16, 16);
-  i.src = a.dataset.favicon || 'https://www.google.com/s2/favicons?sz=16&domain=' + new URL(a.href).hostname;
+  var i = new Image(24, 24);
+  i.src = a.dataset.favicon || 'https://www.google.com/s2/favicons?sz=64&domain=' + new URL(a.href).hostname;
   i.alt = ''; i.className = 'fav';
   i.onerror = function () { i.remove(); li.classList.remove('has-fav'); };
   li.classList.add('has-fav');
