@@ -23,7 +23,7 @@
 自前のアイコンを使う行だけ、リンクの直後に指定を足します（24×24 の単色 SVG を `icons/` に置く）。
 
 ```markdown
-  * [lifeslice-mirror](https://…){: data-icon="/icons/lifeslice-mirror.svg"}
+  * [名前](https://…){: data-icon="/icons/ファイル名.svg"}
 ```
 
 色つきの画像をそのまま出したいとき（favicon が自動で取れない新しいサイトなど）は `data-favicon` を使います。
